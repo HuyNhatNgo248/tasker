@@ -11,6 +11,11 @@ config :tasker,
   ecto_repos: [Tasker.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+# Authentication configuration
+config :tasker, :auth,
+  # 30 days in seconds
+  token_max_age: String.to_integer(System.get_env("TOKEN_MAX_AGE") || "2592000")
+
 # Configures the endpoint
 config :tasker, TaskerWeb.Endpoint,
   url: [host: "localhost"],

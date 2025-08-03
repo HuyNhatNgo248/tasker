@@ -28,12 +28,17 @@ defmodule TaskerWeb.AuthenticationLive.Signup do
   def handle_event("save", %{"user" => user_params}, socket) do
     case Accounts.register_user(user_params) do
       {:ok, user} ->
-        {:ok, _token, _claims} = Guardian.encode_and_sign(user)
+        {:ok, token, _claims} = Guardian.encode_and_sign(user)
 
-        # Redirect to a protected page or dashboard, passing the token in session
+        token_max_age = Application.get_env(:tasker, :auth)[:token_max_age]
+
         {:noreply,
          socket
          |> put_flash(:info, "Registration successful! Welcome.")
+         |> push_event("set_auth_cookie", %{
+           token: token,
+           max_age: token_max_age
+         })
          |> push_navigate(to: ~p"/")}
 
       {:error, changeset} ->

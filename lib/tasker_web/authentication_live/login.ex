@@ -30,6 +30,11 @@ defmodule TaskerWeb.AuthenticationLive.Login do
   def handle_event("login", %{"login" => params}, socket) do
     changeset = Login.changeset(%Login{}, params)
 
+    # Log authentication result
+    IO.inspect(Accounts.authenticate_user(params["email"], params["password"]),
+      label: "🔥 Auth Result"
+    )
+
     if changeset.valid? do
       case Accounts.authenticate_user(params["email"], params["password"]) do
         {:ok, user} ->
@@ -40,7 +45,11 @@ defmodule TaskerWeb.AuthenticationLive.Login do
            |> clear_flash()
            |> assign(:current_user, user)
            |> assign(:error_message, nil)
-           |> assign(:user_token, token)
+           |> push_event("set_auth_cookie", %{
+             token: token,
+             # 30 days in seconds
+             max_age: 30 * 24 * 60 * 60
+           })
            |> redirect(to: ~p"/")}
 
         {:error, _reason} ->
