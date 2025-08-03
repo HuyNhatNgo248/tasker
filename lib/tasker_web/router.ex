@@ -14,10 +14,32 @@ defmodule TaskerWeb.Router do
     plug :accepts, ["json"]
   end
 
-  scope "/", TaskerWeb do
-    pipe_through :browser
+  pipeline :auth do
+    plug Guardian.Plug.Pipeline,
+      module: Tasker.Guardian,
+      error_handler: TaskerWeb.ErrorHandler
 
-    get "/", PageController, :home
+    plug Guardian.Plug.VerifySession
+    plug Guardian.Plug.LoadResource, allow_blank: true
+  end
+
+  pipeline :require_auth do
+    plug TaskerWeb.Plugs.AuthPlug
+  end
+
+  # Public routes
+  scope "/", TaskerWeb do
+    pipe_through [:browser, :auth]
+
+    live "/authentication/login", AuthenticationLive.Login
+    live "/authentication/signup", AuthenticationLive.Signup
+  end
+
+  # Protected routes
+  scope "/", TaskerWeb do
+    pipe_through [:browser, :auth, :require_auth]
+
+    live "/", TaskLive.Index, :index
   end
 
   # Other scopes may use custom stacks.

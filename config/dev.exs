@@ -29,6 +29,10 @@ config :tasker, TaskerWeb.Endpoint,
     tailwind: {Tailwind, :install_and_run, [:tasker, ~w(--watch)]}
   ]
 
+config :tasker, Tasker.Guardian,
+  issuer: "tasker",
+  secret_key: "07T59npo9qvp1sj77QkC8pel4DYYexrr6YgJrF+yte7cUzIe0W3BxdDG32Z/MKp6"
+
 # ## SSL Support
 #
 # In order to use HTTPS in development, a self-signed

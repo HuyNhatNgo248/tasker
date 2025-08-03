@@ -1,0 +1,44 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
+    <h2 class="text-2xl mb-6 text-center font-semibold">Sign Up</h2>
+
+    <%= if @error_message do %>
+      <div class="mb-4 text-red-600 text-center">{@error_message}</div>
+    <% end %>
+
+    <.simple_form for={@changeset} phx-submit="save" phx-change="validate" class="space-y-6">
+      <.input
+        field={@changeset[:email]}
+        type="email"
+        label="Email"
+        required
+        class="w-full border-gray-300 border rounded px-3 py-2"
+      />
+
+      <.input
+        field={@changeset[:password]}
+        type="password"
+        label="Password"
+        required
+        class="w-full border-gray-300 border rounded px-3 py-2"
+      />
+
+      <.input
+        field={@changeset[:password_confirmation]}
+        type="password"
+        label="Confirm Password"
+        required
+        class="w-full border-gray-300 border rounded px-3 py-2"
+      />
+
+      <:actions>
+        <.button
+          class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700"
+          type="submit"
+        >
+          Sign Up
+        </.button>
+      </:actions>
+    </.simple_form>
+  </div>
+</div>
