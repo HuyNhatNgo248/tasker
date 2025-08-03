@@ -3,6 +3,7 @@ defmodule TaskerWeb.AuthenticationLive.Login do
 
   alias Tasker.Accounts
   alias Tasker.Guardian
+  import TaskerWeb.AuthenticationLive.Layout
 
   on_mount TaskerWeb.AuthenticationLive.SetupSession
 

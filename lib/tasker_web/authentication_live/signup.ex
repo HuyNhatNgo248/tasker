@@ -4,6 +4,7 @@ defmodule TaskerWeb.AuthenticationLive.Signup do
   alias Tasker.Accounts
   alias Tasker.Accounts.User
   alias Tasker.Guardian
+  import TaskerWeb.AuthenticationLive.Layout
 
   def mount(_params, _session, socket) do
     changeset = Accounts.change_user_registration(%User{})
