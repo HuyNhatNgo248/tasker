@@ -3,40 +3,64 @@ defmodule TaskerWeb.AuthenticationLive.Login do
 
   alias Tasker.Accounts
   alias Tasker.Guardian
+  alias Tasker.Accounts.Login
   import TaskerWeb.AuthenticationLive.Layout
 
   on_mount TaskerWeb.AuthenticationLive.SetupSession
 
   def mount(_params, _session, socket) do
-    {:ok,
-     assign(socket, %{
-       email: "",
-       password: "",
-       error_message: nil,
-       form: to_form(%{"email" => "", "password" => ""})
-     })}
+    form =
+      %Login{}
+      |> Login.changeset(%{})
+      |> to_form()
+
+    {:ok, assign(socket, form: form, error_message: nil)}
   end
 
-  def handle_event("validate", %{"user" => %{"email" => email, "password" => password}}, socket) do
-    # Update form fields on input change (optional)
-    {:noreply, assign(socket, email: email, password: password, error_message: nil)}
+  def handle_event("validate", %{"login" => params}, socket) do
+    form =
+      %Login{}
+      |> Login.changeset(params)
+      |> Map.put(:action, :validate)
+      |> to_form()
+
+    {:noreply, assign(socket, form: form)}
   end
 
-  def handle_event("login", %{"user" => %{"email" => email, "password" => password}}, socket) do
-    case Accounts.authenticate_user(email, password) do
-      {:ok, user} ->
-        {:ok, token, _claims} = Guardian.encode_and_sign(user)
+  def handle_event("login", %{"login" => params}, socket) do
+    changeset = Login.changeset(%Login{}, params)
 
-        {:noreply,
-         socket
-         |> clear_flash()
-         |> assign(:current_user, user)
-         |> assign(:error_message, nil)
-         |> assign(:user_token, token)
-         |> redirect(to: ~p"/")}
+    if changeset.valid? do
+      case Accounts.authenticate_user(params["email"], params["password"]) do
+        {:ok, user} ->
+          {:ok, token, _claims} = Guardian.encode_and_sign(user)
 
-      {:error, _reason} ->
-        {:noreply, assign(socket, error_message: "Invalid email or password")}
+          {:noreply,
+           socket
+           |> clear_flash()
+           |> assign(:current_user, user)
+           |> assign(:error_message, nil)
+           |> assign(:user_token, token)
+           |> redirect(to: ~p"/")}
+
+        {:error, _reason} ->
+          form =
+            changeset
+            |> Map.put(:action, :insert)
+            |> to_form()
+
+          {:noreply,
+           socket
+           |> assign(:error_message, "Invalid email or password")
+           |> assign(:form, form)}
+      end
+    else
+      form =
+        changeset
+        |> Map.put(:action, :insert)
+        |> to_form()
+
+      {:noreply, assign(socket, :form, form)}
     end
   end
 end

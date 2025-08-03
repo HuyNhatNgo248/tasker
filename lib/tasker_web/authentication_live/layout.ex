@@ -5,8 +5,8 @@ defmodule TaskerWeb.AuthenticationLive.Layout do
 
   def layout(assigns) do
     ~H"""
-    <div class="min-h-screen bg-background antialiased w-full">
-      <div class="p-6">
+    <div class="min-h-screen bg-background antialiased w-full px-6">
+      <div class="py-6">
         <.logo />
       </div>
       <main class="flex items-center justify-center">

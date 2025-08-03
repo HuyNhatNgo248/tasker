@@ -22,10 +22,12 @@ defmodule Tasker.Accounts.User do
   def registration_changeset(user, attrs) do
     user
     |> cast(attrs, [:email, :password, :password_confirmation])
-    |> validate_required([:email, :password, :password_confirmation])
-    |> validate_format(:email, ~r/@/)
-    |> validate_length(:password, min: 6)
-    |> validate_confirmation(:password, message: "does not match confirmation")
+    |> validate_required([:email, :password, :password_confirmation],
+      message: "This field is required"
+    )
+    |> validate_format(:email, ~r/@/, message: "Email must have the @ sign and no spaces")
+    |> validate_length(:password, min: 6, message: "Password must be at least 6 character(s)")
+    |> validate_confirmation(:password, message: "Password does not match confirmation")
     |> unique_constraint(:email)
     |> put_password_hash()
   end
