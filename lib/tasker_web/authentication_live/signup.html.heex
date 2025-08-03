@@ -15,9 +15,21 @@
     >
       <.input field={@form[:email]} type="email" label="Email" />
 
-      <.input field={@form[:password]} type="password" label="Password" />
+      <.live_component
+        module={TaskerWeb.Components.UI.PasswordInputComponent}
+        id="login_password"
+        show_password={false}
+        label="Password"
+        field={@form[:password]}
+      />
 
-      <.input field={@form[:password_confirmation]} type="password" label="Confirm Password" />
+      <.live_component
+        module={TaskerWeb.Components.UI.PasswordInputComponent}
+        id="login_confirm_password"
+        show_password={false}
+        label="Confirm Password"
+        field={@form[:password_confirmation]}
+      />
 
       <:actions>
         <.button

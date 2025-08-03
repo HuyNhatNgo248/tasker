@@ -376,6 +376,7 @@ defmodule TaskerWeb.CoreComponents do
     <div>
       <.label for={@id}>{@label}</.label>
       <input
+        phx-debounce={500}
         type={@type}
         name={@name}
         id={@id}
