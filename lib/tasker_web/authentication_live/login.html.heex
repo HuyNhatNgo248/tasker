@@ -1,36 +1,45 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-100">
-  <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
-    <h2 class="text-2xl mb-6 text-center font-semibold">Login</h2>
+<div class="flex items-center justify-center p-4">
+  <div class="bg-card p-8 rounded-lg shadow-md w-full border border-border">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-bold text-foreground mb-2">Welcome Back</h2>
+      <p class="text-muted-foreground">Sign in to continue to your tasks</p>
+    </div>
 
     <%= if @error_message do %>
-      <div class="mb-4 text-red-600 text-center">{@error_message}</div>
+      <div class="mb-6 px-4 py-3 rounded bg-destructive/10 border border-destructive text-destructive-foreground text-center">
+        {String.capitalize(@error_message)}
+      </div>
     <% end %>
 
-    <.simple_form for={:user} phx-submit="login" phx-change="validate" class="space-y-6">
-      <.input
-        label="Email"
-        type="email"
-        name="user[email]"
-        value={@email}
-        class="w-full border-gray-300 border rounded px-3 py-2"
-      />
+    <.simple_form
+      for={@form}
+      id="login_form"
+      phx-submit="login"
+      phx-change="validate"
+      class="space-y-6"
+    >
+      <.input label="Email" type="email" name="user[email]" value={@email} />
 
-      <.input
-        label="Password"
-        type="password"
-        name="user[password]"
-        value={@password}
-        class="w-full border-gray-300 border rounded px-3 py-2"
-      />
+      <.input label="Password" type="password" name="user[password]" value={@password} />
 
       <:actions>
         <.button
-          class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+          class="w-full bg-primary text-primary-foreground hover:bg-primary/90 py-3 rounded-lg font-medium transition-colors duration-200"
           type="submit"
         >
-          Log in
+          Sign In
         </.button>
       </:actions>
+
+      <div class="mt-6 text-center text-muted-foreground">
+        Don't have an account?
+        <.link
+          navigate={~p"/authentication/signup"}
+          class="text-primary hover:text-primary/90 font-medium ml-1"
+        >
+          Sign up
+        </.link>
+      </div>
     </.simple_form>
   </div>
 </div>

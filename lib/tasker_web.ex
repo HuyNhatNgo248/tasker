@@ -89,6 +89,8 @@ defmodule TaskerWeb do
       import Phoenix.HTML
       # Core UI components
       import TaskerWeb.CoreComponents
+      import TaskerWeb.Components.UI.LogoComponent
+      import TaskerWeb.Components.UI.AuthHeaderComponent
 
       # Shortcut for generating JS commands
       alias Phoenix.LiveView.JS

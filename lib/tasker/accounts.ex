@@ -38,35 +38,54 @@ defmodule Tasker.Accounts do
   def get_user!(id), do: Repo.get!(User, id)
 
   @doc """
-  Creates a user.
+  Registers a new user.
 
   ## Examples
 
-      iex> create_user(%{field: value})
+      iex> register_user(%{email: "user@example.com", password: "password123"})
       {:ok, %User{}}
 
-      iex> create_user(%{field: bad_value})
-      {:error, %Ecto.Changeset{}}
-
   """
-  def create_user(attrs \\ %{}) do
+  def register_user(attrs \\ %{}) do
     %User{}
-    |> User.changeset(attrs)
+    |> User.registration_changeset(attrs)
     |> Repo.insert()
   end
 
   @doc """
-  Updates a user.
+  Returns an `%Ecto.Changeset{}` for tracking user registration changes.
+  """
+  def change_user_registration(%User{} = user, attrs \\ %{}) do
+    User.registration_changeset(user, attrs)
+  end
+
+  @doc """
+  Authenticates a user by email and password.
 
   ## Examples
 
-      iex> update_user(user, %{field: new_value})
+      iex> authenticate_user("user@example.com", "correct_password")
       {:ok, %User{}}
 
-      iex> update_user(user, %{field: bad_value})
-      {:error, %Ecto.Changeset{}}
+      iex> authenticate_user("user@example.com", "wrong_password")
+      {:error, :invalid_credentials}
 
   """
+  def authenticate_user(email, password) do
+    user = get_user_by_email(email)
+
+    cond do
+      user && Bcrypt.verify_pass(password, user.hashed_password) ->
+        {:ok, user}
+
+      user ->
+        {:error, :invalid_password}
+
+      true ->
+        {:error, :user_not_found}
+    end
+  end
+
   def update_user(%User{} = user, attrs) do
     user
     |> User.changeset(attrs)
@@ -104,32 +123,5 @@ defmodule Tasker.Accounts do
 
   def get_user_by_email(email) do
     Repo.get_by(User, email: email)
-  end
-
-  def authenticate_user(email, password) do
-    user = get_user_by_email(email)
-
-    cond do
-      user && Bcrypt.verify_pass(password, user.hashed_password) ->
-        {:ok, user}
-
-      user ->
-        {:error, :invalid_password}
-
-      true ->
-        {:error, :user_not_found}
-    end
-  end
-
-  # Returns a changeset for user registration, used for form validation
-  def change_user_registration(%User{} = user, attrs \\ %{}) do
-    User.registration_changeset(user, attrs)
-  end
-
-  # Registers a new user in the database
-  def register_user(attrs) do
-    %User{}
-    |> User.registration_changeset(attrs)
-    |> Repo.insert()
   end
 end

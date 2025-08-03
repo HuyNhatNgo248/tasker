@@ -27,12 +27,20 @@ defmodule TaskerWeb.Router do
     plug TaskerWeb.Plugs.AuthPlug
   end
 
+  pipeline :auth_layout do
+    plug :put_root_layout, {TaskerWeb.Layouts, :auth}
+  end
+
   # Public routes
   scope "/", TaskerWeb do
     pipe_through [:browser, :auth]
 
-    live "/authentication/login", AuthenticationLive.Login
-    live "/authentication/signup", AuthenticationLive.Signup
+    scope "/authentication", as: :authentication do
+      pipe_through [:auth_layout]
+
+      live "/login", AuthenticationLive.Login
+      live "/signup", AuthenticationLive.Signup
+    end
   end
 
   # Protected routes

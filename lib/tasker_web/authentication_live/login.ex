@@ -7,7 +7,13 @@ defmodule TaskerWeb.AuthenticationLive.Login do
   on_mount TaskerWeb.AuthenticationLive.SetupSession
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, %{email: "", password: "", error_message: nil})}
+    {:ok,
+     assign(socket, %{
+       email: "",
+       password: "",
+       error_message: nil,
+       form: to_form(%{"email" => "", "password" => ""})
+     })}
   end
 
   def handle_event("validate", %{"user" => %{"email" => email, "password" => password}}, socket) do

@@ -4,6 +4,8 @@ defmodule Tasker.Accounts.User do
 
   schema "users" do
     field :email, :string
+    field :password, :string, virtual: true
+    field :password_confirmation, :string, virtual: true
     field :hashed_password, :string
 
     timestamps(type: :utc_datetime)
