@@ -605,6 +605,12 @@ defmodule TaskerWeb.CoreComponents do
     """
   end
 
+  def icon(%{name: "lucid-" <> _} = assigns) do
+    ~H"""
+    <span class={[@name, @class]} />
+    """
+  end
+
   ## JS Commands
 
   def show(js \\ %JS{}, selector) do

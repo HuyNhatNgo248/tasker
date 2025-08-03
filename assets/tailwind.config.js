@@ -56,6 +56,36 @@ module.exports = {
     },
   },
   plugins: [
+        function ({ matchComponents, theme }) {
+          const iconsDir = path.join(__dirname, 'node_modules/lucide-static/icons');
+          const values = {};
+          fs.readdirSync(iconsDir).forEach((file) => {
+            const name = path.basename(file, '.svg');
+            values[name] = { name, fullPath: path.join(iconsDir, file) };
+          });
+          matchComponents(
+            {
+              lucid: ({ name, fullPath }) => {
+                const content = fs.readFileSync(fullPath).toString().replace(/\r?\n|\r/g, '');
+                let size = theme("spacing.6")
+                return {
+                  [`--lucid-${name}`]: `url('data:image/svg+xml;utf8,${content}')`,
+                  '-webkit-mask': `var(--lucid-${name})`,
+                  'mask': `var(--lucid-${name})`,
+                  'mask-repeat': 'no-repeat',
+                  'mask-position': 'center',
+                  'mask-size': 'contain',
+                  'background-color': 'currentColor',
+                  'vertical-align': 'middle',
+                  'display': 'inline-block',
+                  'width': size,
+                  'height': size,
+                };
+              },
+            },
+            { values }
+          );
+        },
     require("@tailwindcss/forms"),
     // Allows prefixing tailwind classes with LiveView classes to add rules
     // only when LiveView classes are applied, for example:
