@@ -30,15 +30,12 @@ defmodule TaskerWeb.AuthenticationLive.Login do
   def handle_event("login", %{"login" => params}, socket) do
     changeset = Login.changeset(%Login{}, params)
 
-    # Log authentication result
-    IO.inspect(Accounts.authenticate_user(params["email"], params["password"]),
-      label: "🔥 Auth Result"
-    )
-
     if changeset.valid? do
       case Accounts.authenticate_user(params["email"], params["password"]) do
         {:ok, user} ->
           {:ok, token, _claims} = Guardian.encode_and_sign(user)
+
+          token_max_age = Application.get_env(:tasker, :auth)[:token_max_age]
 
           {:noreply,
            socket
@@ -47,8 +44,7 @@ defmodule TaskerWeb.AuthenticationLive.Login do
            |> assign(:error_message, nil)
            |> push_event("set_auth_cookie", %{
              token: token,
-             # 30 days in seconds
-             max_age: 30 * 24 * 60 * 60
+             max_age: token_max_age
            })
            |> redirect(to: ~p"/")}
 
