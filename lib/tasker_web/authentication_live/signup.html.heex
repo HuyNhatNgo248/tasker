@@ -44,6 +44,12 @@
         </.button>
       </:actions>
 
+      <%= if @error_message do %>
+        <div class="mb-2 text-red-600 text-center">
+          {@error_message}
+        </div>
+      <% end %>
+
       <div class="mt-6 text-center text-muted-foreground">
         Already have an account?
         <.link

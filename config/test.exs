@@ -20,6 +20,10 @@ config :tasker, TaskerWeb.Endpoint,
   secret_key_base: "rj10OENb5gjEQGmtBxVwqsKVtuOUNU69tQ5irXlCu5VZZjxCanTCFCJxX6ictK0z",
   server: false
 
+config :tasker, Tasker.Guardian,
+  issuer: "tasker",
+  secret_key: "07T59npo9qvp1sj77QkC8pel4DYYexrr6YgJrF+yte7cUzIe0W3BxdDG32Z/MKp6"
+
 # In test we don't send emails
 config :tasker, Tasker.Mailer, adapter: Swoosh.Adapters.Test
 

@@ -7,20 +7,21 @@ defmodule Tasker.AccountsFixtures do
   @doc """
   Generate a unique user email.
   """
-  def unique_user_email, do: "some email#{System.unique_integer([:positive])}"
+
+  # def unique_user_email, do: "some email#{System.unique_integer([:positive])}"
 
   @doc """
   Generate a user.
   """
-  def user_fixture(attrs \\ %{}) do
-    {:ok, user} =
-      attrs
-      |> Enum.into(%{
-        email: unique_user_email(),
-        hashed_password: "some hashed_password"
-      })
-      |> Tasker.Accounts.create_user()
+  # def user_fixture(attrs \\ %{}) do
+  #   {:ok, user} =
+  #     attrs
+  #     |> Enum.into(%{
+  #       email: unique_user_email(),
+  #       hashed_password: "some hashed_password"
+  #     })
+  #     |> Tasker.Accounts.create_user()
 
-    user
-  end
+  #   user
+  # end
 end

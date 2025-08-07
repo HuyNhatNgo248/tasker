@@ -60,7 +60,8 @@ defmodule Tasker.MixProject do
       {:bandit, "~> 1.5"},
       {:guardian, "~> 2.0"},
       {:bcrypt_elixir, "~> 3.0"},
-      {:lucide_liveview, "~> 0.1.0"}
+      {:lucide_liveview, "~> 0.1.0"},
+      {:lazy_html, ">= 0.1.0", only: :test}
     ]
   end
 
